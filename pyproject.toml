@@ -1,0 +1,37 @@
+[project]
+name = "rd-evidence-workspace"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Alok Upadhyay", email = "maddy.lucky4u@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.0",
+    "pgvector>=0.5.1",
+    "pydantic-settings>=2.16.3",
+    "pypdf>=7.2.0",
+    "python-multipart>=0.0.34",
+    "sentence-transformers>=6.3.0",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "transformers>=5.26.0",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+rd-evidence-workspace = "rd_evidence_workspace:main"
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]

@@ -1,0 +1,35 @@
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+from rd_evidence_workspace.db.models import DocumentChunk
+
+
+async def create_chunks(
+    db: AsyncSession,
+    document_id: int,
+    chunks: list[str],
+) -> list[DocumentChunk]:
+    db_chunks = [
+        DocumentChunk(
+            document_id=document_id,
+            content=content,
+            chunk_index=index,
+        )
+        for index, content in enumerate(chunks)
+    ]
+
+    db.add_all(db_chunks)
+    await db.flush()
+
+    return db_chunks
+    
+async def get_chunks_by_document_id(
+    db: AsyncSession,
+    document_id: int,
+) -> list[DocumentChunk]:
+    result = await db.execute(
+        select(DocumentChunk)
+        .where(DocumentChunk.document_id == document_id)
+        .order_by(DocumentChunk.chunk_index)
+    )
+
+    return list(result.scalars().all())
